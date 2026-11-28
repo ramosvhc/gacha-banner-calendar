@@ -40,9 +40,10 @@ jobs:
           mkdir -p _site/data
           cp index.html banners.ics .nojekyll _site/
           cp data/banners.json data/banners.js _site/data/
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          include-hidden-files: true
 
   deploy:
     needs: update
@@ -57,4 +58,4 @@ jobs:
     steps:
       - name: Publish refreshed calendar and feed
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
