@@ -1,0 +1,60 @@
+name: Refresh banner calendar
+
+on:
+  schedule:
+    - cron: '17 6,12,18 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: banner-calendar-pages
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  update:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check 'requests>=2.32,<3' 'beautifulsoup4>=4.12,<5'
+      - name: Refresh character banners and subscription feed
+        run: python scripts/sync_banners.py
+      - name: Save schedule for the next run
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/banners.json data/banners.js banners.ics
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh banner calendar data'
+            git push
+          fi
+      - name: Stage the static calendar
+        run: |
+          mkdir -p _site/data
+          cp index.html banners.ics .nojekyll _site/
+          cp data/banners.json data/banners.js _site/data/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish refreshed calendar and feed
+        id: deployment
+        uses: actions/deploy-pages@v4

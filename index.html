@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>Banner Atlas · Genshin / NTE / ZZZ</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--surface:#141c30;--surface2:#1b2640;--line:#2b3650;--text:#ecf1ff;--muted:#9eaccb;--genshin:#e9b96d;--nte:#ad97ff;--zzz:#5ed8c7;--day:37px;--label:172px;}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);background:radial-gradient(ellipse 70% 30% at 85% -15%,#25355a 0%,transparent 100%),var(--bg)}button,input,a{font:inherit}a{color:inherit}button{cursor:pointer}.wrap{max-width:1500px;margin:auto;padding:32px 28px 70px}.eyebrow{display:flex;align-items:center;gap:10px;color:#93baff;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:800}.dot{width:7px;height:7px;border-radius:50%;background:#63e0c1;box-shadow:0 0 15px #63e0c188}.title{font-size:clamp(31px,4.8vw,56px);letter-spacing:-.045em;line-height:1.05;margin:13px 0 12px;font-weight:800}.title span{color:#a8bdf0}.sub{max-width:720px;color:var(--muted);font-size:15px;line-height:1.65;margin:0}.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:22px;flex-wrap:wrap}.topright{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:7px}.btn{border:1px solid var(--line);border-radius:12px;color:var(--text);background:#1b2640;padding:11px 14px;font-weight:700;font-size:13px}.btn:hover{background:#263554}.btn.primary{background:#c3d7ff;color:#12203d;border-color:#c3d7ff}.btn.primary:hover{background:#dfebff}.intro{margin-bottom:30px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 28px}.stat{border:1px solid var(--line);background:linear-gradient(160deg,#18233a,#11192b);border-radius:18px;padding:17px 20px;min-height:102px}.stat .line{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#becce8}.stat .big{margin-top:8px;font-size:29px;font-weight:800;letter-spacing:-.035em}.stat .small{margin:4px 0 0;color:var(--muted);font-size:11px}.pin{width:8px;height:8px;border-radius:50%}.pin.genshin{background:var(--genshin)}.pin.nte{background:var(--nte)}.pin.zzz{background:var(--zzz)}.panel{border:1px solid var(--line);background:var(--surface);border-radius:20px;overflow:hidden;box-shadow:0 22px 60px #0002}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:17px 20px;border-bottom:1px solid var(--line)}.period{display:flex;align-items:center;gap:8px}.periodname{font-size:20px;min-width:173px;font-weight:800;letter-spacing:-.02em}.navbtn{width:35px;height:35px;border:1px solid var(--line);border-radius:9px;background:#202c47;color:#fff;font-size:22px;line-height:1}.navbtn:hover{background:#303e60}.filters{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:12px;color:#aebbda;border:1px solid transparent;background:transparent;padding:9px 12px;border-radius:10px;font-weight:700}.chip.active{color:white;border-color:#455273;background:#25324e}.chip:hover{color:white}.legend{padding:11px 20px 11px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap;font-size:12px;border-bottom:1px solid var(--line)}.legend i{display:inline-block;vertical-align:middle;width:10px;height:10px;margin-right:6px;border-radius:3px}.scroll{overflow:auto;scrollbar-color:#465574 #141c30;max-height:710px}.gridhead,.ganttrow,.grouphead{display:flex;width:max-content;min-width:100%;}.gridhead{position:sticky;top:0;z-index:8;background:#1d2942;box-shadow:0 2px 10px #070c1a80}.leftcol{position:sticky;left:0;z-index:4;width:var(--label);min-width:var(--label);background:#172139;border-right:1px solid #34415e}.gridhead .leftcol{padding:13px 15px;color:#adbddd;font-size:11px;text-transform:uppercase;letter-spacing:.14em;z-index:9}.dates{display:flex}.date{width:var(--day);min-width:var(--day);height:47px;text-align:center;font-size:11px;color:#b6c4e4;border-right:1px solid #25314c;display:flex;flex-direction:column;justify-content:center;gap:2px}.date em{font-style:normal;font-size:10px;color:#7283a7}.date.today{color:#fff;background:#334777}.date.today em{color:#bbd0ff}.date.weekend{background:#1b2640}.grouphead{height:45px;background:#10192a;border-top:1px solid #29344d;border-bottom:1px solid #29344d}.grouphead .leftcol{background:#10192a;color:#fff;padding:12px 15px;font-weight:800;display:flex;align-items:center;gap:9px;font-size:13px}.grouphead .empty{background:repeating-linear-gradient(90deg,transparent,transparent calc(var(--day) - 1px),#1a2438 calc(var(--day) - 1px),#1a2438 var(--day));opacity:.6}.ganttrow{height:63px;border-bottom:1px solid #243049}.ganttrow .leftcol{background:#141e31;padding:12px 15px;display:flex;flex-direction:column;justify-content:center;gap:4px;}.name{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.description{font-size:10px;color:#9fafcf}.track{position:relative;background:repeating-linear-gradient(90deg,#131c2f,#131c2f calc(var(--day) - 1px),#27314a calc(var(--day) - 1px),#27314a var(--day));height:63px}.track:before{content:"";position:absolute;left:var(--today-left);top:0;bottom:0;width:2px;background:#b9d3ff;z-index:2;opacity:.85;pointer-events:none}.bar{position:absolute;top:11px;height:41px;display:flex;align-items:center;overflow:hidden;border-radius:9px;text-decoration:none;white-space:nowrap;padding:0 10px;color:#17212b;font-size:12px;font-weight:850;border:1px solid #fff5;box-shadow:inset 0 1px #ffffff40;transition:filter .15s}.bar:hover{filter:brightness(1.18)}.bar.genshin{background:#e9b96d}.bar.nte{background:#ad97ff}.bar.zzz{background:#5ed8c7}.bar.ended{opacity:.54}.bar .bartext{overflow:hidden;text-overflow:ellipsis}.footer{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;padding:14px 19px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.emptymsg{padding:60px 20px;text-align:center;color:var(--muted)}.note{color:#90a0c2;font-size:13px;line-height:1.6;margin-top:18px;max-width:900px}.note a{color:#bdd4ff;text-decoration:underline;text-underline-offset:3px}.source{margin-top:8px;font-size:12px;color:#8393b6}.source a{color:#aec9f9}.statusok{color:#77deb7}.statusbad{color:#f0a69c}.summary{display:flex;align-items:center;gap:9px}.summary b{color:#e8eeff}.sep{color:#455777}.hint{font-size:12px;color:#95a6c6}.grow{flex:1}.mobile-note{display:none}.loading{font-size:12px;color:#b5c7e8}
+@media(max-width:780px){:root{--label:136px;--day:33px}.wrap{padding:23px 12px 45px}.stats{gap:8px}.stat{padding:13px 12px;min-height:100px}.stat .line{font-size:11px}.stat .big{font-size:21px}.stat .small{font-size:10px}.toolbar{padding:13px 12px}.periodname{font-size:16px;min-width:120px}.filters{width:100%}.chip{padding:8px}.legend{padding:10px 13px}.title{font-size:37px}.topright{padding-top:0}.mobile-note{display:block}.gridhead .leftcol{font-size:10px}.ganttrow .leftcol{padding:10px}.name{font-size:12px}.bar{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="intro"><div class="eyebrow"><span class="dot"></span> Live service · Banner planner</div><div class="topbar"><div><h1 class="title">Banner <span>Atlas.</span></h1><p class="sub">Your character banner timeline for Genshin Impact, Neverness to Everness and Zenless Zone Zero. See the entire duration of each banner, compare overlaps, and track what ends next.</p></div><div class="topright"><button class="btn" id="refresh" title="Fetch latest published schedule">↻ Refresh</button><button class="btn primary" id="subscribe" title="Copy a subscription URL for Google, Apple or Outlook Calendar">＋ Subscribe to calendar</button></div></div></header>
+<section class="stats" id="stats" aria-label="Game banner summary"></section>
+<section class="panel"><div class="toolbar"><div class="period"><button class="navbtn" id="prev" aria-label="Previous month">‹</button><div class="periodname" id="period"></div><button class="navbtn" id="next" aria-label="Next month">›</button><button class="btn" id="today">Today</button></div><div class="filters" aria-label="Filter games"><button class="chip active" data-game="all">All games</button><button class="chip" data-game="genshin">Genshin</button><button class="chip" data-game="nte">NTE</button><button class="chip" data-game="zzz">Zenless</button></div></div>
+<div class="legend"><span><i style="background:var(--genshin)"></i>Genshin Impact</span><span><i style="background:var(--nte)"></i>NTE</span><span><i style="background:var(--zzz)"></i>Zenless Zone Zero</span><span>│ Today</span></div>
+<div class="scroll" id="scroll"><div id="timeline" aria-label="Character banner duration timeline"></div></div><div class="footer"><span id="freshness" role="status">Schedule loaded</span><span>Calendar dates in Europe/Paris</span></div></section>
+<p class="note" id="calendar-note">Banner Atlas checks the community schedule three times a day when hosted. Check your game server for exact opening and closing times.</p>
+<div class="source">Schedule source: <a href="https://gagether.wiki/en" target="_blank" rel="noopener">GAGETHER</a></div>
+</main>
+<script src="./data/banners.js"></script>
+<script>
+'use strict';
+const GAMES = [{id:'genshin',name:'Genshin Impact',short:'Genshin',color:'#e9b96d'}, {id:'nte',name:'Neverness to Everness',short:'NTE',color:'#ad97ff'}, {id:'zzz',name:'Zenless Zone Zero',short:'Zenless',color:'#5ed8c7'}];
+const localFile = location.protocol === 'file:';
+let data = globalThis.bannerSnapshot ?? {banners: [], status: {}};
+let selectedGame = 'all';
+let refreshFailed = false;
+let refreshing = false;
+const byId = id => document.getElementById(id);
+const utcDate = val => new Date(val+'T00:00:00Z');
+const addDays = (d, n) => new Date(d.getTime() + n*86400000);
+const diffDays = (a,b) => Math.round((a-b)/86400000);
+const dateLabel = d => d.toLocaleDateString('en-GB',{month:'short',day:'numeric',timeZone:'UTC'});
+const parisDate = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit'});
+const todayUTC = () => {
+  const parts = Object.fromEntries(parisDate.formatToParts(new Date()).map(part => [part.type, part.value]));
+  return new Date(Date.UTC(parts.year, parts.month - 1, parts.day));
+};
+const monthOf = day => new Date(Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), 1));
+let view = monthOf(todayUTC());
+const safe = s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+function state(item,today){const a=utcDate(item.start),b=utcDate(item.end); return today<a?'upcoming':today>b?'ended':'live';}
+function countLeft(item,today){const n=diffDays(utcDate(item.end),today);if(n<0)return 'Ended';if(n===0)return 'Last day';return `${n}d remaining`;}
+function renderStats(){const today=todayUTC();byId('stats').innerHTML=GAMES.map(g=>{const now=data.banners.filter(i=>i.game===g.id && state(i,today)==='live');const next=data.banners.filter(i=>i.game===g.id && state(i,today)==='upcoming').sort((a,b)=>a.start.localeCompare(b.start));return `<div class="stat"><div class="line"><span class="pin ${g.id}"></span>${g.name}</div><div class="big">${now.length ? now.length+' live' : 'No live banner'}</div><div class="small">${now.length ? safe(now.map(i=>i.name).join(' · ')) : next.length ? 'Next: '+safe(next[0].name)+' · '+dateLabel(utcDate(next[0].start)) : 'Awaiting announcement'}</div></div>`}).join('');}
+function render({scrollToToday = false} = {}){renderStats();const now=todayUTC();const first=addDays(view,-6);const last=addDays(new Date(Date.UTC(view.getUTCFullYear(),view.getUTCMonth()+1,0)),6);const days=diffDays(last,first)+1;const px=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--day'));const width=px*days;const nowX=diffDays(now,first)*px;byId('period').textContent=view.toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'});
+const header=`<div class="gridhead"><div class="leftcol">Character / Board</div><div class="dates">${Array.from({length:days},(_,j)=>{const d=addDays(first,j);return `<div class="date ${d.getTime()===now.getTime()?'today':''} ${d.getUTCDay()===0||d.getUTCDay()===6?'weekend':''}"><span>${d.getUTCDate()}</span><em>${d.toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'}).slice(0,2)}</em></div>`}).join('')}</div></div>`;
+let html=header;let visible=0;
+for(const g of GAMES){if(selectedGame!=='all' && selectedGame!==g.id)continue;
+const banners=data.banners.filter(i=>i.game===g.id && utcDate(i.start)<=last && utcDate(i.end)>=first).sort((a,b)=>a.start.localeCompare(b.start)||a.name.localeCompare(b.name));
+html+=`<div class="grouphead"><div class="leftcol"><span class="pin ${g.id}"></span>${safe(g.name)}</div><div class="empty" style="width:${width}px"></div></div>`;
+if(!banners.length){html+=`<div class="ganttrow"><div class="leftcol"><span class="description">No announced banners</span></div><div class="track" style="width:${width}px;--today-left:${nowX}px"></div></div>`;continue;}
+for(const b of banners){visible++;const x=Math.max(0,diffDays(utcDate(b.start),first))*px;const endX=Math.min(days,diffDays(utcDate(b.end),first)+1)*px;const st=state(b,now);const count=st==='upcoming'?'Upcoming':countLeft(b,now);const href=typeof b.source==='string'&&b.source.startsWith('https://')?b.source:'#';html+=`<div class="ganttrow"><div class="leftcol"><div class="name" title="${safe(b.name)}">${safe(b.name)}</div><div class="description">${dateLabel(utcDate(b.start))} – ${dateLabel(utcDate(b.end))}</div></div><div class="track" style="width:${width}px;--today-left:${nowX}px"><a class="bar ${g.id} ${st}" href="${safe(href)}" rel="noopener noreferrer" target="_blank" style="left:${x+2}px;width:${Math.max(1,endX-x-5)}px" title="${safe(g.name+': '+b.name+' · '+b.start+' to '+b.end+' · '+count)}"><span class="bartext">${safe(b.name)} · ${safe(count)}</span></a></div></div>`;}}
+byId('timeline').innerHTML = html;
+const checked = data.last_checked ? new Date(data.last_checked).toLocaleString('en-GB', {timeZone: 'Europe/Paris'}) : 'unavailable';
+const unavailable = GAMES.filter(game => data.status?.[game.id]?.startsWith('ERROR')).map(game => game.short);
+const status = [`${visible} visible banners`, `Last source check ${checked}`];
+if (unavailable.length) status.push(`Saved dates for ${unavailable.join(', ')}`);
+if (refreshFailed) status.push('Published data unavailable. Showing saved dates.');
+byId('freshness').textContent = status.join(' · ');
+if (scrollToToday && view.getTime() === monthOf(now).getTime()) {
+  requestAnimationFrame(() => {byId('scroll').scrollLeft = Math.max(0, nowX - 4 * px)});
+}
+}
+async function refresh() {
+  if (localFile) {location.reload(); return;}
+  if (refreshing) return;
+  refreshing = true;
+  const button = byId('refresh');
+  button.disabled = true;
+  button.textContent = '↻ Checking…';
+  try {
+    const response = await fetch('./data/banners.json', {cache: 'no-store'});
+    if (!response.ok) throw new Error('No published data');
+    const updated = await response.json();
+    if (!Array.isArray(updated.banners)) throw new Error('Invalid schedule');
+    data = updated;
+    refreshFailed = false;
+  } catch (error) {
+    refreshFailed = true;
+  } finally {
+    refreshing = false;
+    button.disabled = false;
+    button.textContent = '↻ Refresh';
+    render();
+  }
+}
+byId('refresh').onclick = refresh;
+byId('today').onclick = () => {view = monthOf(todayUTC()); render({scrollToToday: true})};
+byId('prev').onclick = () => {view = new Date(Date.UTC(view.getUTCFullYear(), view.getUTCMonth()-1, 1)); render()};
+byId('next').onclick = () => {view = new Date(Date.UTC(view.getUTCFullYear(), view.getUTCMonth()+1, 1)); render()};
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{selectedGame=b.dataset.game;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c===b));render()});
+byId('subscribe').onclick=async()=>{if(localFile){alert('For automatically updating calendar subscriptions, upload the included project to GitHub Pages. Instructions are in README.md.');return}const url=new URL('banners.ics',location.href).href;try{await navigator.clipboard.writeText(url);alert('Subscription feed URL copied! In Google Calendar: Other calendars → From URL → paste the link. In Apple Calendar: File → New Calendar Subscription.')}catch(e){prompt('Copy this calendar subscription URL:',url)}};
+if (localFile) {
+  byId('calendar-note').textContent = 'Local snapshot. GitHub Pages provides unattended updates and the subscription link.';
+} else {
+  refresh();
+  setInterval(refresh, 20 * 60 * 1000);
+}
+render({scrollToToday: true});
+setInterval(render, 15 * 60 * 1000);
+addEventListener('resize', () => render());
+</script>
+</body>
+</html>

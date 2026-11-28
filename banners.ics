@@ -1,0 +1,118 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gacha Banner Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gacha Banner Calendar
+X-WR-TIMEZONE:Europe/Paris
+BEGIN:VEVENT
+UID:genshin-furina-2026-11-04@gacha-banner-calendar
+DTSTAMP:20261128T230715Z
+LAST-MODIFIED:20261128T230715Z
+DTSTART;VALUE=DATE:20261104
+DTEND;VALUE=DATE:20261125
+SUMMARY:Genshin Impact — Furina
+DESCRIPTION:Calendar dates only. Check opening and closing times in game. S
+ ource: https://www.hoyolab.com/article/47284168?reply=1
+URL:https://www.hoyolab.com/article/47284168?reply=1
+END:VEVENT
+BEGIN:VEVENT
+UID:genshin-mitya-2026-11-04@gacha-banner-calendar
+DTSTAMP:20261128T230715Z
+LAST-MODIFIED:20261128T230715Z
+DTSTART;VALUE=DATE:20261104
+DTEND;VALUE=DATE:20261125
+SUMMARY:Genshin Impact — Mitya
+DESCRIPTION:Calendar dates only. Check opening and closing times in game. S
+ ource: https://www.hoyolab.com/article/47284168?reply=1
+URL:https://www.hoyolab.com/article/47284168?reply=1
+END:VEVENT
+BEGIN:VEVENT
+UID:nte-elyms-2026-11-11@gacha-banner-calendar
+DTSTAMP:20261128T230715Z
+LAST-MODIFIED:20261128T230715Z
+DTSTART;VALUE=DATE:20261111
+DTEND;VALUE=DATE:20261202
+SUMMARY:Neverness to Everness — Elyms
+DESCRIPTION:Calendar dates only. Check opening and closing times in game. S
+ ource: https://steamcommunity.com/app/4508340/announcements
+URL:https://steamcommunity.com/app/4508340/announcements
+END:VEVENT
+BEGIN:VEVENT
+UID:nte-shinku-2026-11-11@gacha-banner-calendar
+DTSTAMP:20261128T230715Z
+LAST-MODIFIED:20261128T230715Z
+DTSTART;VALUE=DATE:20261111
+DTEND;VALUE=DATE:20261202
+SUMMARY:Neverness to Everness — Shinku
+DESCRIPTION:Calendar dates only. Check opening and closing times in game. S
+ ource: https://steamcommunity.com/app/4508340/announcements
+URL:https://steamcommunity.com/app/4508340/announcements
+END:VEVENT
+BEGIN:VEVENT
+UID:zzz-norma-2026-11-11@gacha-banner-calendar
+DTSTAMP:20261128T230715Z
+LAST-MODIFIED:20261128T230715Z
+DTSTART;VALUE=DATE:20261111
+DTEND;VALUE=DATE:20261202
+SUMMARY:Zenless Zone Zero — Norma
+DESCRIPTION:Calendar dates only. Check opening and closing times in game. S
+ ource: https://zenless.hoyoverse.com/en-us/news/167269
+URL:https://zenless.hoyoverse.com/en-us/news/167269
+END:VEVENT
+BEGIN:VEVENT
+UID:zzz-severian-2026-11-11@gacha-banner-calendar
+DTSTAMP:20261128T230715Z
+LAST-MODIFIED:20261128T230715Z
+DTSTART;VALUE=DATE:20261111
+DTEND;VALUE=DATE:20261202
+SUMMARY:Zenless Zone Zero — Severian
+DESCRIPTION:Calendar dates only. Check opening and closing times in game. S
+ ource: https://zenless.hoyoverse.com/en-us/news/167269
+URL:https://zenless.hoyoverse.com/en-us/news/167269
+END:VEVENT
+BEGIN:VEVENT
+UID:genshin-linnea-2026-11-24@gacha-banner-calendar
+DTSTAMP:20261128T230715Z
+LAST-MODIFIED:20261128T230715Z
+DTSTART;VALUE=DATE:20261124
+DTEND;VALUE=DATE:20261216
+SUMMARY:Genshin Impact — Linnea
+DESCRIPTION:Calendar dates only. Check opening and closing times in game. S
+ ource: https://bannerhistory.app/en/genshin-pickup-history
+URL:https://bannerhistory.app/en/genshin-pickup-history
+END:VEVENT
+BEGIN:VEVENT
+UID:genshin-zibai-2026-11-24@gacha-banner-calendar
+DTSTAMP:20261128T230715Z
+LAST-MODIFIED:20261128T230715Z
+DTSTART;VALUE=DATE:20261124
+DTEND;VALUE=DATE:20261216
+SUMMARY:Genshin Impact — Zibai
+DESCRIPTION:Calendar dates only. Check opening and closing times in game. S
+ ource: https://bannerhistory.app/en/genshin-pickup-history
+URL:https://bannerhistory.app/en/genshin-pickup-history
+END:VEVENT
+BEGIN:VEVENT
+UID:nte-chaos-2026-12-02@gacha-banner-calendar
+DTSTAMP:20261128T230715Z
+LAST-MODIFIED:20261128T230715Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261223
+SUMMARY:Neverness to Everness — Chaos
+DESCRIPTION:Calendar dates only. Check opening and closing times in game. S
+ ource: https://ntegame.net/fr/calendar/
+URL:https://ntegame.net/fr/calendar/
+END:VEVENT
+BEGIN:VEVENT
+UID:nte-exe-2026-12-02@gacha-banner-calendar
+DTSTAMP:20261128T230715Z
+LAST-MODIFIED:20261128T230715Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261223
+SUMMARY:Neverness to Everness — Exe
+DESCRIPTION:Calendar dates only. Check opening and closing times in game. S
+ ource: https://ntegame.net/fr/calendar/
+URL:https://ntegame.net/fr/calendar/
+END:VEVENT
+END:VCALENDAR
