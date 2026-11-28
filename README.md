@@ -11,7 +11,7 @@ Banner Atlas displays limited character banners for Genshin Impact, Neverness to
 
 The workflow fetches the schedule at 06:17, 12:17, and 18:17 UTC. It saves the refreshed schedule to the repository and deploys the timeline and feed together in the same run. While open, the hosted page fetches published data every 20 minutes. GitHub can delay scheduled runs.
 
-If a source fails, the workflow reports the failure and retains that game's saved dates. The hosted timeline indicates which games are showing saved dates. If all three checks fail, the workflow fails and the last published version remains available.
+If a source fails, the workflow reports the failure and retains saved dates. Zenless can still refresh from its other source, and the timeline indicates a partial check. If every game check fails, the workflow fails and the last published version remains available.
 
 ## Use the subscription
 
@@ -26,4 +26,4 @@ python -m pip install "requests>=2.32,<3" "beautifulsoup4>=4.12,<5" tzdata
 python scripts/sync_banners.py
 ```
 
-The updater uses the public [GAGETHER schedules](https://gagether.wiki/en). It adds banners once the source has published both dates for them. The timeline and subscription use all-day dates. Opening and closing times depend on the game server. For NTE, the updater converts a published end time with a time zone to the Paris date when the card provides one. It uses the source's displayed day otherwise.
+The updater uses the public GAGETHER schedules and also checks Prydwen for Zenless Zone Zero. It adds banners once a source publishes both dates. The Zenless importer reads Prydwen's EU schedule and skips teasers without confirmed date ranges. The timeline and subscription use all-day dates. Opening and closing times depend on the game server. For NTE, the updater converts a published end time with a time zone to the Paris date when the card provides one. It uses the source's displayed day otherwise. [GAGETHER](https://gagether.wiki/en) · [Prydwen](https://www.prydwen.gg/zenless/banners)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh the timeline and subscription feed from GAGETHER's public schedules."""
+"""Refresh the timeline and subscription feed from public banner schedules."""
 
 import json
 import re
@@ -24,6 +24,7 @@ GAMES = {
     "zzz": "Zenless Zone Zero",
 }
 PARIS = ZoneInfo("Europe/Paris")
+PRYDWEN_ZENLESS = "https://www.prydwen.gg/zenless/banners"
 DATE_RANGE = re.compile(r"(20\d{2}-\d{2}-\d{2})\s*[—–-]\s*(20\d{2}-\d{2}-\d{2})")
 NTE_END_TIME = re.compile(r"\b(\d{1,2}):(\d{2})\s*(KST|JST|(?:UTC|GMT)\s*\+0?8(?::00)?)\b", re.I)
 
@@ -40,6 +41,17 @@ def nte_paris_end(card, end):
     return closing.astimezone(PARIS).date()
 
 
+def banner_record(game, name, start, end, source):
+    slug = re.sub(r"[^\w]+", "-", name.casefold()).strip("-").replace("_", "-")
+    if not slug or not 0 <= (end - start).days <= 90:
+        return None
+    return {
+        "id": f"{game}-{slug}-{start.isoformat()}", "game": game, "name": name,
+        "start": start.isoformat(), "end": end.isoformat(),
+        "source": source, "verified": False,
+    }
+
+
 def extract_cards(html, game, url):
     soup = BeautifulSoup(html, "html.parser")
     records = {}
@@ -47,17 +59,9 @@ def extract_cards(html, game, url):
     current = []
 
     def add_banner(name, start, end, source):
-        if not name or not 0 <= (end - start).days <= 90:
-            return
-        slug = re.sub(r"[^\w]+", "-", name.casefold()).strip("-").replace("_", "-")
-        if not slug:
-            return
-        banner_id = f"{game}-{slug}-{start.isoformat()}"
-        records[banner_id] = {
-            "id": banner_id, "game": game, "name": name,
-            "start": start.isoformat(), "end": end.isoformat(),
-            "source": source, "verified": False,
-        }
+        banner = banner_record(game, name, start, end, source)
+        if banner:
+            records[banner["id"]] = banner
 
     for card in soup.select(".main-content article.pickup-card"):
         kind = card.select_one(".kind-badge")
@@ -95,6 +99,54 @@ def extract_cards(html, game, url):
     for name, start, end, source in current:
         add_banner(name, start, closing_days.get((start, end), end), source)
     return list(records.values())
+
+
+def extract_prydwen_cards(html, game, url):
+    soup = BeautifulSoup(html, "html.parser")
+    records = []
+    for card in soup.select('article[data-banner-card][data-category="character"]'):
+        if card.get("data-section") not in ("current", "next", "upcoming"):
+            continue
+        heading = card.select_one(".banner-name")
+        timer = card.select_one("[data-banner-timer][data-start-eu][data-end-eu]")
+        if not heading or not timer or timer.get("data-unann-eu"):
+            continue
+        try:
+            opening = datetime.fromisoformat(timer["data-start-eu"])
+            closing = datetime.fromisoformat(timer["data-end-eu"])
+        except ValueError:
+            continue
+        if not opening.tzinfo or not closing.tzinfo:
+            continue
+        banner = banner_record(game, heading.get_text(" ", strip=True),
+                               opening.astimezone(PARIS).date(),
+                               closing.astimezone(PARIS).date(), url)
+        if banner:
+            records.append(banner)
+    return records
+
+
+def fetch_game(session, game, source, today):
+    sources = [(source, extract_cards)]
+    if game == "zzz":
+        sources.append((PRYDWEN_ZENLESS, extract_prydwen_cards))
+    records = {}
+    failures = 0
+    for url, parse in sources:
+        try:
+            response = session.get(url, timeout=(8, 20))
+            response.raise_for_status()
+            found = parse(response.content, game, url)
+            if not any(date.fromisoformat(banner["end"]) >= today for banner in found):
+                raise ValueError("No current or upcoming character dates found")
+        except (requests.RequestException, ValueError) as error:
+            failures += 1
+            print(f"WARNING {game} ({url}): {error}", file=sys.stderr)
+            continue
+        for banner in found:
+            # The dedicated EU schedule takes precedence for matching Zenless cards.
+            records[banner["id"]] = banner
+    return records.values(), failures
 
 
 def ics_escape(value):
@@ -152,16 +204,9 @@ def run():
             respect_retry_after_header=False,
         )))
         for game in GAMES:
-            url = data["sources"][game]
-            try:
-                response = session.get(url, timeout=(8, 20))
-                response.raise_for_status()
-                found = extract_cards(response.content, game, url)
-                if not any(date.fromisoformat(banner["end"]) >= today for banner in found):
-                    raise ValueError("No current or upcoming character dates found")
-            except (requests.RequestException, ValueError) as error:
+            found, failures = fetch_game(session, game, data["sources"][game], today)
+            if not found:
                 data["status"][game] = "ERROR: Showing last saved dates"
-                print(f"WARNING {game}: {error}", file=sys.stderr)
                 continue
 
             for banner in found:
@@ -169,9 +214,10 @@ def run():
                 if previous and previous["end"] == banner["end"] and previous.get("verified"):
                     banner = previous
                 existing[banner["id"]] = banner
-            data["status"][game] = f"OK: {len(found)} banners fetched"
+            status = "PARTIAL" if failures else "OK"
+            data["status"][game] = f"{status}: {len(found)} banners fetched"
             successful.add(game)
-            print(f"OK {game}: " + ", ".join(
+            print(f"{status} {game}: " + ", ".join(
                 f"{banner['name']} ({banner['start']} to {banner['end']})" for banner in found
             ))
 

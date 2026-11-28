@@ -19,7 +19,7 @@
 <div class="legend"><span><i style="background:var(--genshin)"></i>Genshin Impact</span><span><i style="background:var(--nte)"></i>NTE</span><span><i style="background:var(--zzz)"></i>Zenless Zone Zero</span><span>│ Today</span></div>
 <div class="scroll" id="scroll"><div id="timeline" aria-label="Character banner duration timeline"></div></div><div class="footer"><span id="freshness" role="status">Schedule loaded</span><span>Calendar dates in Europe/Paris</span></div></section>
 <p class="note" id="calendar-note">Banner Atlas checks the community schedule three times a day when hosted. Check your game server for exact opening and closing times.</p>
-<div class="source">Schedule source: <a href="https://gagether.wiki/en" target="_blank" rel="noopener">GAGETHER</a></div>
+<div class="source">Schedule sources <a href="https://gagether.wiki/en" target="_blank" rel="noopener">GAGETHER</a> · <a href="https://www.prydwen.gg/zenless/banners" target="_blank" rel="noopener">Prydwen (Zenless)</a></div>
 </main>
 <script src="./data/banners.js"></script>
 <script>
@@ -45,7 +45,24 @@ let view = monthOf(todayUTC());
 const safe = s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 function state(item,today){const a=utcDate(item.start),b=utcDate(item.end); return today<a?'upcoming':today>b?'ended':'live';}
 function countLeft(item,today){const n=diffDays(utcDate(item.end),today);if(n<0)return 'Ended';if(n===0)return 'Last day';return `${n}d remaining`;}
-function renderStats(){const today=todayUTC();byId('stats').innerHTML=GAMES.map(g=>{const now=data.banners.filter(i=>i.game===g.id && state(i,today)==='live');const next=data.banners.filter(i=>i.game===g.id && state(i,today)==='upcoming').sort((a,b)=>a.start.localeCompare(b.start));return `<div class="stat"><div class="line"><span class="pin ${g.id}"></span>${g.name}</div><div class="big">${now.length ? now.length+' live' : 'No live banner'}</div><div class="small">${now.length ? safe(now.map(i=>i.name).join(' · ')) : next.length ? 'Next: '+safe(next[0].name)+' · '+dateLabel(utcDate(next[0].start)) : 'Awaiting announcement'}</div></div>`}).join('');}
+function renderStats() {
+  const today = todayUTC();
+  byId('stats').innerHTML = GAMES.map(game => {
+    const banners = data.banners.filter(banner => banner.game === game.id);
+    const live = banners.filter(banner => state(banner, today) === 'live');
+    const upcoming = banners.filter(banner => state(banner, today) === 'upcoming')
+      .sort((a, b) => a.start.localeCompare(b.start));
+    const nextDate = upcoming[0]?.start;
+    const nextNames = upcoming.filter(banner => banner.start === nextDate).map(banner => banner.name);
+    const details = [];
+    if (live.length) details.push(live.map(banner => banner.name).join(' · '));
+    if (nextDate) details.push(`Next ${dateLabel(utcDate(nextDate))} · ${nextNames.join(' · ')}`);
+    if (!details.length) details.push('Awaiting announcement');
+    return `<div class="stat"><div class="line"><span class="pin ${game.id}"></span>${game.name}</div>
+      <div class="big">${live.length ? `${live.length} live` : 'No live banner'}</div>
+      ${details.map(detail => `<div class="small">${safe(detail)}</div>`).join('')}</div>`;
+  }).join('');
+}
 function render({scrollToToday = false} = {}){renderStats();const now=todayUTC();const first=addDays(view,-6);const last=addDays(new Date(Date.UTC(view.getUTCFullYear(),view.getUTCMonth()+1,0)),6);const days=diffDays(last,first)+1;const px=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--day'));const width=px*days;const nowX=diffDays(now,first)*px;byId('period').textContent=view.toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'});
 const header=`<div class="gridhead"><div class="leftcol">Character / Board</div><div class="dates">${Array.from({length:days},(_,j)=>{const d=addDays(first,j);return `<div class="date ${d.getTime()===now.getTime()?'today':''} ${d.getUTCDay()===0||d.getUTCDay()===6?'weekend':''}"><span>${d.getUTCDate()}</span><em>${d.toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'}).slice(0,2)}</em></div>`}).join('')}</div></div>`;
 let html=header;let visible=0;
@@ -57,8 +74,10 @@ for(const b of banners){visible++;const x=Math.max(0,diffDays(utcDate(b.start),f
 byId('timeline').innerHTML = html;
 const checked = data.last_checked ? new Date(data.last_checked).toLocaleString('en-GB', {timeZone: 'Europe/Paris'}) : 'unavailable';
 const unavailable = GAMES.filter(game => data.status?.[game.id]?.startsWith('ERROR')).map(game => game.short);
+const partial = GAMES.filter(game => data.status?.[game.id]?.startsWith('PARTIAL')).map(game => game.short);
 const status = [`${visible} visible banners`, `Last source check ${checked}`];
 if (unavailable.length) status.push(`Saved dates for ${unavailable.join(', ')}`);
+if (partial.length) status.push(`Partial source check for ${partial.join(', ')}`);
 if (refreshFailed) status.push('Published data unavailable. Showing saved dates.');
 byId('freshness').textContent = status.join(' · ');
 if (scrollToToday && view.getTime() === monthOf(now).getTime()) {

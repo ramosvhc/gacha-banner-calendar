@@ -1,6 +1,6 @@
 globalThis.bannerSnapshot = {
-  "last_checked": "2026-11-28T23:16:48Z",
-  "last_changed": "2026-11-28T23:07:15Z",
+  "last_checked": "2026-11-28T23:24:19Z",
+  "last_changed": "2026-11-28T23:24:19Z",
   "sources": {
     "genshin": "https://gagether.wiki/en/games/genshin",
     "nte": "https://gagether.wiki/en/games/nte",
@@ -9,7 +9,7 @@ globalThis.bannerSnapshot = {
   "status": {
     "genshin": "OK: 2 banners fetched",
     "nte": "OK: 4 banners fetched",
-    "zzz": "OK: 2 banners fetched"
+    "zzz": "OK: 6 banners fetched"
   },
   "banners": [
     {
@@ -101,6 +101,42 @@ globalThis.bannerSnapshot = {
       "end": "2026-12-22",
       "source": "https://ntegame.net/fr/calendar/",
       "verified": true
+    },
+    {
+      "id": "zzz-robin-2026-12-02",
+      "game": "zzz",
+      "name": "Robin",
+      "start": "2026-12-02",
+      "end": "2027-01-12",
+      "source": "https://www.prydwen.gg/zenless/banners",
+      "verified": false
+    },
+    {
+      "id": "zzz-sunbringer-2026-12-02",
+      "game": "zzz",
+      "name": "Sunbringer",
+      "start": "2026-12-02",
+      "end": "2027-01-12",
+      "source": "https://www.prydwen.gg/zenless/banners",
+      "verified": false
+    },
+    {
+      "id": "zzz-alice-2027-01-01",
+      "game": "zzz",
+      "name": "Alice",
+      "start": "2027-01-01",
+      "end": "2027-01-12",
+      "source": "https://www.prydwen.gg/zenless/banners",
+      "verified": false
+    },
+    {
+      "id": "zzz-kafka-2027-01-01",
+      "game": "zzz",
+      "name": "Kafka",
+      "start": "2027-01-01",
+      "end": "2027-01-21",
+      "source": "https://www.prydwen.gg/zenless/banners",
+      "verified": false
     }
   ]
 };
