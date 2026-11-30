@@ -1,5 +1,5 @@
 globalThis.bannerSnapshot = {
-  "last_checked": "2026-11-30T07:58:36Z",
+  "last_checked": "2026-11-30T13:44:49Z",
   "last_changed": "2026-11-28T23:24:19Z",
   "sources": {
     "genshin": "https://gagether.wiki/en/games/genshin",
