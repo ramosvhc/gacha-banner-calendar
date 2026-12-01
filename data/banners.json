@@ -1,6 +1,6 @@
 {
-  "last_checked": "2026-12-01T14:27:53Z",
-  "last_changed": "2026-11-28T23:24:19Z",
+  "last_checked": "2026-12-01T20:25:08Z",
+  "last_changed": "2026-12-01T20:25:08Z",
   "sources": {
     "genshin": "https://gagether.wiki/en/games/genshin",
     "nte": "https://gagether.wiki/en/games/nte",
@@ -9,7 +9,7 @@
   "status": {
     "genshin": "OK: 2 banners fetched",
     "nte": "OK: 4 banners fetched",
-    "zzz": "OK: 6 banners fetched"
+    "zzz": "PARTIAL: 4 banners fetched"
   },
   "banners": [
     {
@@ -89,18 +89,18 @@
       "game": "nte",
       "name": "Chaos",
       "start": "2026-12-02",
-      "end": "2026-12-22",
-      "source": "https://ntegame.net/fr/calendar/",
-      "verified": true
+      "end": "2026-12-23",
+      "source": "https://gagether.wiki/en/games/nte/items/review-nte-global-15-phase2-1",
+      "verified": false
     },
     {
       "id": "nte-exe-2026-12-02",
       "game": "nte",
       "name": "Exe",
       "start": "2026-12-02",
-      "end": "2026-12-22",
-      "source": "https://ntegame.net/fr/calendar/",
-      "verified": true
+      "end": "2026-12-23",
+      "source": "https://gagether.wiki/en/games/nte/items/review-nte-global-15-phase2-0",
+      "verified": false
     },
     {
       "id": "zzz-robin-2026-12-02",
