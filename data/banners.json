@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-06T13:23:16Z",
+  "last_checked": "2026-12-06T19:16:47Z",
   "last_changed": "2026-12-01T20:25:08Z",
   "sources": {
     "genshin": "https://gagether.wiki/en/games/genshin",
@@ -7,8 +7,8 @@
     "zzz": "https://gagether.wiki/en/games/zzz"
   },
   "status": {
-    "genshin": "OK: 2 banners fetched",
-    "nte": "OK: 2 banners fetched",
+    "genshin": "ERROR: Showing last saved dates",
+    "nte": "ERROR: Showing last saved dates",
     "zzz": "PARTIAL: 4 banners fetched"
   },
   "banners": [
