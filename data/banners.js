@@ -1,5 +1,5 @@
 globalThis.bannerSnapshot = {
-  "last_checked": "2026-12-26T13:29:16Z",
+  "last_checked": "2026-12-26T16:58:34Z",
   "last_changed": "2026-12-26T13:27:28Z",
   "sources": {
     "genshin": "https://gagether.wiki/en/games/genshin",
@@ -7,9 +7,9 @@ globalThis.bannerSnapshot = {
     "zzz": "https://gagether.wiki/en/games/zzz"
   },
   "status": {
-    "genshin": "ERROR: Showing last saved dates",
-    "nte": "ERROR: Showing last saved dates",
-    "zzz": "PARTIAL: 4 banners fetched"
+    "genshin": "OK: 2 banners fetched",
+    "nte": "OK: 2 banners fetched",
+    "zzz": "OK: 4 banners fetched"
   },
   "banners": [
     {
