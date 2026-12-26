@@ -52,6 +52,134 @@ def banner_record(game, name, start, end, source):
     }
 
 
+# GAGETHER now embeds its schedule in a server-rendered, dictionary-compressed
+# catalog rather than the old pickup-card HTML. Decode JSON only; never execute
+# the page's scripts. The format is versioned, so fail closed on unknown shapes.
+RSC_CATALOG_CHUNK = re.compile(r'\.rsc\.push\((".*")\)\s*;?$', re.S)
+
+
+def decode_catalog(catalog):
+    if catalog.get("format") != "catalog-1":
+        raise ValueError("Unsupported GAGETHER catalog format")
+    strings, shapes = catalog["strings"], catalog["shapes"]
+
+    def decode(value):
+        if value is None or isinstance(value, (bool, str)):
+            return value
+        if isinstance(value, int) and 0 <= value < len(strings):
+            return strings[value]
+        if not isinstance(value, list) or not value or type(value[0]) is not int:
+            raise ValueError("Invalid GAGETHER catalog value")
+        tag, *items = value
+        if tag == -1:
+            return [decode(item) for item in items]
+        if tag == -2 and len(items) == 1 and type(items[0]) in (int, float):
+            return items[0]
+        if 0 <= tag < len(shapes):
+            keys = shapes[tag]
+            return dict(zip(keys, map(decode, items), strict=True))
+        raise ValueError("Invalid GAGETHER catalog shape")
+
+    return decode(catalog["value"])
+
+
+def catalog_entries(soup, game):
+    for script in soup.find_all("script"):
+        text = script.get_text()
+        if "initialCatalog" not in text:
+            continue
+        match = RSC_CATALOG_CHUNK.search(text)
+        if not match:
+            continue
+        try:
+            payload = json.loads(match[1])
+            _, separator, body = payload.partition(":")
+            if not separator:
+                continue
+            frame = json.loads(body)
+            if not isinstance(frame, list) or len(frame) != 4:
+                continue
+            props = frame[3]
+            if not isinstance(props, dict) or props.get("initialGameId") != game:
+                continue
+            catalog = props.get("initialCatalog")
+            if not isinstance(catalog, dict):
+                continue
+            entries = decode_catalog(catalog)["entries"]
+            if not isinstance(entries, list):
+                raise ValueError("Invalid GAGETHER catalog entries")
+            return entries
+        except (KeyError, TypeError, IndexError, ValueError) as error:
+            raise ValueError("Could not read GAGETHER catalog") from error
+    return []
+
+
+def catalog_day(entry, side, game):
+    # Date-only notices describe the game calendar; do not invent times.
+    # For exact NTE closing instants, convert to Paris before taking the date.
+    explicit = entry.get(side + "Date")
+    timed = entry.get(side + "At")
+    if timed and side == "end" and game == "nte":
+        instant = datetime.fromisoformat(timed.replace("Z", "+00:00"))
+        if instant.tzinfo is None:
+            raise ValueError("Missing NTE closing time zone")
+        return instant.astimezone(PARIS).date()
+    if explicit:
+        return date.fromisoformat(explicit)
+    if timed:
+        instant = datetime.fromisoformat(timed.replace("Z", "+00:00"))
+        return instant.date()
+    raise ValueError("Banner date not announced")
+
+
+def extract_catalog_cards(soup, game, url, today):
+    records = {}
+    for entry in catalog_entries(soup, game):
+        if (not isinstance(entry, dict) or entry.get("gameId") != game
+                or entry.get("region") != "global" or entry.get("kind") != "pickup"
+                or entry.get("poolType") != "character"
+                or entry.get("pickupType") not in ("new", "rerun")):
+            continue
+        # A single featured limited character, not the four-star rate-ups,
+        # weapon boards or selectable/multi-character pools. A legacy single
+        # featured member may omit its role, but must actually be new/rerun.
+        members = entry.get("pickupMembers") or []
+        if not isinstance(members, list):
+            continue
+        if any(m.get("role") == "candidate" for m in members if isinstance(m, dict)):
+            continue
+        featured = [m for m in members if isinstance(m, dict)
+                    and m.get("role") in (None, "featured")
+                    and m.get("type") in ("new", "rerun")
+                    and m.get("rarity") != 4]
+        if len(featured) != 1:
+            continue
+        localized_name = featured[0].get("name")
+        name = localized_name.get("en") if isinstance(localized_name, dict) else None
+        if not isinstance(name, str) or not name.strip():
+            continue
+        try:
+            start, end = (catalog_day(entry, side, game) for side in ("start", "end"))
+        except (TypeError, ValueError):
+            continue
+        # The live catalog contains historical aggregates as well. Preserve
+        # the already saved historical rows instead of importing them again.
+        if end < today:
+            continue
+        localized_sources = entry.get("localizationSources")
+        source = localized_sources.get("en") if isinstance(localized_sources, dict) else None
+        source = source or entry.get("sourceUrl")
+        if not isinstance(source, str) or not source.startswith("https://"):
+            source = url
+        banner = banner_record(game, name.strip(), start, end, source)
+        if banner:
+            previous = records.get(banner["id"])
+            if previous and previous["end"] != banner["end"]:
+                raise ValueError("Conflicting dates in GAGETHER catalog")
+            records[banner["id"]] = banner
+    return list(records.values())
+
+
 def extract_cards(html, game, url):
     soup = BeautifulSoup(html, "html.parser")
     records = {}
@@ -98,6 +226,8 @@ def extract_cards(html, game, url):
     # A current card has precedence when the same banner appears in both sections.
     for name, start, end, source in current:
         add_banner(name, start, closing_days.get((start, end), end), source)
+    if not records:
+        return extract_catalog_cards(soup, game, url, datetime.now(PARIS).date())
     return list(records.values())
 
 
