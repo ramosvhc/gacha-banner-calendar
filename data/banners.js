@@ -1,6 +1,6 @@
 globalThis.bannerSnapshot = {
-  "last_checked": "2026-12-31T23:41:57Z",
-  "last_changed": "2026-12-26T13:27:28Z",
+  "last_checked": "2027-01-01T15:06:25Z",
+  "last_changed": "2027-01-01T15:06:25Z",
   "sources": {
     "genshin": "https://gagether.wiki/en/games/genshin",
     "nte": "https://gagether.wiki/en/games/nte",
@@ -9,7 +9,7 @@ globalThis.bannerSnapshot = {
   "status": {
     "genshin": "OK: 2 banners fetched",
     "nte": "OK: 2 banners fetched",
-    "zzz": "OK: 4 banners fetched"
+    "zzz": "OK: 8 banners fetched"
   },
   "banners": [
     {
@@ -171,6 +171,42 @@ globalThis.bannerSnapshot = {
       "name": "Kafka",
       "start": "2027-01-01",
       "end": "2027-01-21",
+      "source": "https://www.prydwen.gg/zenless/banners",
+      "verified": false
+    },
+    {
+      "id": "zzz-cecilia-2027-01-13",
+      "game": "zzz",
+      "name": "Cecilia",
+      "start": "2027-01-13",
+      "end": "2027-02-03",
+      "source": "https://www.prydwen.gg/zenless/banners",
+      "verified": false
+    },
+    {
+      "id": "zzz-vivian-2027-01-13",
+      "game": "zzz",
+      "name": "Vivian",
+      "start": "2027-01-13",
+      "end": "2027-02-03",
+      "source": "https://www.prydwen.gg/zenless/banners",
+      "verified": false
+    },
+    {
+      "id": "zzz-hugie-2027-02-03",
+      "game": "zzz",
+      "name": "Hugie",
+      "start": "2027-02-03",
+      "end": "2027-02-23",
+      "source": "https://www.prydwen.gg/zenless/banners",
+      "verified": false
+    },
+    {
+      "id": "zzz-remielle-2027-02-03",
+      "game": "zzz",
+      "name": "Remielle",
+      "start": "2027-02-03",
+      "end": "2027-02-23",
       "source": "https://www.prydwen.gg/zenless/banners",
       "verified": false
     }
